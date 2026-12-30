@@ -1174,7 +1174,7 @@ async def seed_all() -> None:
                  {"ru": "Все тома манги", "uz": "Barcha manga jildlari", "en": "All manga volumes"}),
                 (24, "statham", "/images/statham/statham-12.jpg", "/catalog?sort_by=popular",
                  {"ru": "Финал от Стэйтема", "uz": "Steytemdan final", "en": "Statham Finale"},
-                 {"ru": "«Если ты смелый, ловкий и очень сексуальный — иди домой, ты пьян.»", "uz": "«Agar sen jasur, chaqqon va juda jozibali bo‘lsang — uyga bor, mast ekansan.»", "en": "“If you’re brave, agile, and super charming — go home, you’re drunk.”"},
+                 {"ru": "«Запомни, а то забудешь.»", "uz": "«Esingda tut, bo‘lmasa unutib qo‘yasan.»", "en": "“Remember it, or you’ll forget.”"},
                  {"ru": "Забрать топ-товары", "uz": "Top tovarlarni olish", "en": "Grab top picks"}),
                 (25, "statham", "/images/statham/statham-13.jpg", "/catalog",
                  {"ru": "Выбор без сомнений", "uz": "Shubhasiz tanlov", "en": "No-Doubt Choice"},
