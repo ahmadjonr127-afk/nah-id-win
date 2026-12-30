@@ -64,8 +64,9 @@ function AppShell() {
     queryFn: async () => (await api.get("/settings/public")).data as PublicSettings,
   });
 
-  const categories = catsQ.data || [];
-  const publicSettings = settingsQ.data;
+  const categories = Array.isArray(catsQ.data) ? catsQ.data : [];
+  const publicSettings =
+    settingsQ.data && typeof settingsQ.data === "object" ? settingsQ.data : undefined;
   const snowActive =
     (publicSettings?.seasonal_decor_enabled ?? true) && snowEnabled;
 

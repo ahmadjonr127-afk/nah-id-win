@@ -45,7 +45,16 @@ export async function refreshAccessToken(): Promise<string | null> {
 }
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const ct = String(response.headers?.["content-type"] || "");
+    if (
+      ct.includes("text/html") ||
+      (typeof response.data === "string" && response.data.trimStart().startsWith("<"))
+    ) {
+      return Promise.reject(new Error("API returned HTML instead of JSON"));
+    }
+    return response;
+  },
   async (error: AxiosError) => {
     const original = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined;
     if (!original) return Promise.reject(error);
