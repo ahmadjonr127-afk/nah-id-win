@@ -422,6 +422,7 @@ export function BossEyeFight({ onExit }: BossEyeFightProps) {
       size: 4 + (i % 3) * 2,
     })),
     keys: new Set<string>(),
+    codes: new Set<string>(),
     pointerTarget: null as { x: number; y: number } | null,
     rewardClaimed: false,
   });
@@ -764,43 +765,60 @@ export function BossEyeFight({ onExit }: BossEyeFightProps) {
     syncUi();
   }, [syncUi]);
 
-  // Keyboard bindings
+  // Keyboard bindings (tracks both physical e.code and e.key so WASD works on EN/RU/UZ layouts)
   useEffect(() => {
     const onDown = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
-      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) {
+      const c = e.code;
+      if (
+        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(c) ||
+        ["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)
+      ) {
         e.preventDefault();
       }
       audioRef.current?.ensureMusicPlaying();
       gameRef.current.keys.add(k);
+      if (c) gameRef.current.codes.add(c);
 
       if (e.repeat) return;
       const st = gameRef.current.state;
       if (st === "player_turn") {
-        if (k === "arrowleft" || k === "a" || k === "ф") {
+        if (c === "ArrowLeft" || c === "KeyA" || k === "arrowleft" || k === "a" || k === "ф") {
           setMenuIdx((i) => (i + 2) % 3);
           ensureAudio().playSelect();
-        } else if (k === "arrowright" || k === "d" || k === "в") {
+        } else if (c === "ArrowRight" || c === "KeyD" || k === "arrowright" || k === "d" || k === "в") {
           setMenuIdx((i) => (i + 1) % 3);
           ensureAudio().playSelect();
-        } else if (k === "enter" || k === " ") {
+        } else if (c === "Enter" || c === "Space" || k === "enter" || k === " ") {
           selectAction(menuIdx);
         }
       } else if (st === "player_attack") {
-        if (k === "enter" || k === " ") executeStrike();
-      } else if (st === "intro" && (k === "enter" || k === " ")) {
+        if (c === "Enter" || c === "Space" || k === "enter" || k === " ") executeStrike();
+      } else if (st === "intro" && (c === "Enter" || c === "Space" || k === "enter" || k === " ")) {
         ensureAudio();
         startBossTurn();
       }
     };
     const onUp = (e: KeyboardEvent) => {
       gameRef.current.keys.delete(e.key.toLowerCase());
+      if (e.code) gameRef.current.codes.delete(e.code);
+    };
+    const clearHeld = () => {
+      gameRef.current.keys.clear();
+      gameRef.current.codes.clear();
+    };
+    const onVisibility = () => {
+      if (document.hidden) clearHeld();
     };
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
+    window.addEventListener("blur", clearHeld);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
+      window.removeEventListener("blur", clearHeld);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [menuIdx, selectAction, executeStrike, ensureAudio, startBossTurn]);
 
@@ -1033,10 +1051,10 @@ export function BossEyeFight({ onExit }: BossEyeFightProps) {
           const speed = g.bossPhase === 2 ? 235 : 220;
           let dx = 0;
           let dy = 0;
-          if (g.keys.has("arrowleft") || g.keys.has("a") || g.keys.has("ф")) dx -= 1;
-          if (g.keys.has("arrowright") || g.keys.has("d") || g.keys.has("в")) dx += 1;
-          if (g.keys.has("arrowup") || g.keys.has("w") || g.keys.has("ц")) dy -= 1;
-          if (g.keys.has("arrowdown") || g.keys.has("s") || g.keys.has("ы")) dy += 1;
+          if (g.codes.has("ArrowLeft") || g.codes.has("KeyA") || g.keys.has("arrowleft") || g.keys.has("a") || g.keys.has("ф")) dx -= 1;
+          if (g.codes.has("ArrowRight") || g.codes.has("KeyD") || g.keys.has("arrowright") || g.keys.has("d") || g.keys.has("в")) dx += 1;
+          if (g.codes.has("ArrowUp") || g.codes.has("KeyW") || g.keys.has("arrowup") || g.keys.has("w") || g.keys.has("ц")) dy -= 1;
+          if (g.codes.has("ArrowDown") || g.codes.has("KeyS") || g.keys.has("arrowdown") || g.keys.has("s") || g.keys.has("ы")) dy += 1;
 
           if (dx !== 0 || dy !== 0) {
             const len = Math.hypot(dx, dy);
