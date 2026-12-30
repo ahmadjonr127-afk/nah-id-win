@@ -136,9 +136,6 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
                     </p>
                     <p className="text-xs font-extrabold text-white">bro.uz • 2027</p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-mono-num font-bold text-white">
-                    {String(index + 1).padStart(2, "0")}/{String(count).padStart(2, "0")}
-                  </span>
                 </div>
               </div>
             </div>
@@ -171,19 +168,40 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/45 backdrop-blur-md border border-white/10 z-20">
-            {slides.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                aria-label={`Slide ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === index ? "w-7 bg-white" : "w-1.5 bg-white/35 hover:bg-white/70"
-                }`}
-              />
-            ))}
-          </div>
+          {(() => {
+            const visibleCount = Math.min(6, count);
+            const start = Math.max(0, Math.min(index - Math.floor((visibleCount - 1) / 2), count - visibleCount));
+            const end = start + visibleCount;
+            const windowSlides = slides.slice(start, end);
+            return (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-950/50 backdrop-blur-md border border-white/15 z-20">
+                {windowSlides.map((s, offset) => {
+                  const realIdx = start + offset;
+                  const isActive = realIdx === index;
+                  const isFarLeft = offset === 0 && start > 0;
+                  const isFarRight = offset === visibleCount - 1 && end < count;
+                  const isEdge = !isActive && (isFarLeft || isFarRight);
+                  return (
+                    <motion.button
+                      key={s.id}
+                      layout="position"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      type="button"
+                      aria-label={`Slide ${realIdx + 1}`}
+                      onClick={() => setIndex(realIdx)}
+                      className={`rounded-full transition-all duration-300 ${
+                        isActive
+                          ? "w-7 h-1.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.65)]"
+                          : isEdge
+                          ? "w-1 h-1 bg-white/30 hover:bg-white/65"
+                          : "w-1.5 h-1.5 bg-white/45 hover:bg-white/80"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           {!paused && (
             <motion.div
