@@ -3,49 +3,49 @@
 @tailwind utilities;
 
 :root {
-  --color-primary-rgb: 0 98 255;
-  --color-primary-hover-rgb: 0 79 214;
-  --color-bg-rgb: 245 247 251;
+  --color-primary-rgb: 29 78 216;
+  --color-primary-hover-rgb: 30 64 175;
+  --color-bg-rgb: 246 247 249;
   --color-surface-rgb: 255 255 255;
-  --color-surface-muted-rgb: 236 240 247;
-  --color-text-rgb: 11 18 32;
-  --color-text-secondary-rgb: 91 103 126;
-  --color-border-rgb: 203 213 225;
+  --color-surface-muted-rgb: 241 243 246;
+  --color-text-rgb: 15 23 42;
+  --color-text-secondary-rgb: 100 116 139;
+  --color-border-rgb: 226 232 240;
 
-  --color-primary: #0062FF;
-  --color-primary-hover: #004FD6;
-  --color-primary-soft: rgba(0, 98, 255, 0.1);
-  --color-bg: #F5F7FB;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-primary-soft: rgba(29, 78, 216, 0.1);
+  --color-bg: #F6F7F9;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #ECF0F7;
-  --color-text: #0B1220;
-  --color-text-secondary: #5B677E;
-  --color-border: #E2E8F0;
-  --color-gold: #F59E0B;
-  --color-crimson: #E11D48;
+  --color-surface-muted: #F1F3F6;
+  --color-text: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border: #E5E7EB;
+  --color-gold: #D97706;
+  --color-crimson: #DC2626;
   --color-pine: #059669;
   color-scheme: light;
 }
 
 .dark {
-  --color-primary-rgb: 59 139 255;
+  --color-primary-rgb: 59 130 246;
   --color-primary-hover-rgb: 96 165 250;
-  --color-bg-rgb: 7 11 20;
-  --color-surface-rgb: 15 23 42;
-  --color-surface-muted-rgb: 22 34 56;
+  --color-bg-rgb: 10 13 18;
+  --color-surface-rgb: 17 22 30;
+  --color-surface-muted-rgb: 25 32 43;
   --color-text-rgb: 241 245 249;
   --color-text-secondary-rgb: 148 163 184;
-  --color-border-rgb: 51 65 85;
+  --color-border-rgb: 39 48 63;
 
-  --color-primary: #3B8BFF;
+  --color-primary: #3B82F6;
   --color-primary-hover: #60A5FA;
-  --color-primary-soft: rgba(59, 139, 255, 0.16);
-  --color-bg: #070B14;
-  --color-surface: #0F172A;
-  --color-surface-muted: #162238;
+  --color-primary-soft: rgba(59, 130, 246, 0.16);
+  --color-bg: #0A0D12;
+  --color-surface: #11161E;
+  --color-surface-muted: #19202B;
   --color-text: #F1F5F9;
   --color-text-secondary: #94A3B8;
-  --color-border: #1E293B;
+  --color-border: #1F2937;
   color-scheme: dark;
 }
 
@@ -53,9 +53,7 @@
   html,
   body {
     background-color: var(--color-bg);
-    background-image:
-      radial-gradient(ellipse 70% 42% at 8% -4%, rgba(0, 98, 255, 0.07), transparent 60%),
-      radial-gradient(ellipse 55% 38% at 94% 4%, rgba(99, 102, 241, 0.05), transparent 58%);
+    background-image: none;
     color: var(--color-text);
     font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
@@ -64,10 +62,7 @@
   }
 
   .dark body {
-    background-image:
-      radial-gradient(ellipse 70% 44% at 12% -6%, rgba(59, 139, 255, 0.15), transparent 58%),
-      radial-gradient(ellipse 55% 40% at 92% 6%, rgba(225, 29, 72, 0.08), transparent 55%),
-      radial-gradient(ellipse 50% 40% at 50% 100%, rgba(79, 70, 229, 0.07), transparent 55%);
+    background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(59, 130, 246, 0.08), transparent 60%);
   }
 
   input:not([type="checkbox"]):not([type="radio"]),
@@ -91,18 +86,18 @@
   outline-offset: 2px;
 }
 
-/* Reusable premium card & control utilities */
+/* Reusable commercial brand card & control utilities */
 @layer components {
   .ui-card {
-    @apply rounded-2xl bg-surface border border-line shadow-card;
+    @apply rounded-2xl bg-surface border border-line shadow-[0_1px_2px_rgba(15,23,42,0.04)];
   }
 
   .ui-input {
-    @apply w-full px-3.5 py-2.5 rounded-xl border border-line bg-canvas text-sm text-ink placeholder:text-ink-secondary;
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-line bg-surface text-sm text-ink placeholder:text-ink-secondary;
   }
 
   .ui-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0062FF] to-[#004FD6] hover:from-[#0058E6] hover:to-[#0043B8] text-white font-bold text-sm px-5 py-2.5 shadow-sm shadow-blue-600/20 transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-primary dark:hover:bg-primary-hover text-white font-semibold text-sm px-5 py-2.5 shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .ui-btn-ghost {

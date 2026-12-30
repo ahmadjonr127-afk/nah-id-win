@@ -47,10 +47,6 @@ interface ShopState {
   openPromoWithAutoFill: (code: string) => void;
 }
 
-const prefersReducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
 export const useShopStore = create<ShopState>()(
   persist(
     (set, get) => ({
@@ -60,7 +56,7 @@ export const useShopStore = create<ShopState>()(
       compareCategoryId: null,
       favoriteIds: [],
       darkMode: false,
-      snowEnabled: !prefersReducedMotion,
+      snowEnabled: false,
       snowTouchedByUser: false,
       toasts: [],
       savedPromoCode: "",

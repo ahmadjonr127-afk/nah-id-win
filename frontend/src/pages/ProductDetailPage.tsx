@@ -164,9 +164,9 @@ export function ProductDetailPage() {
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-secondary mb-2">
               <span className="px-2 py-0.5 rounded bg-primary/10 text-primary">{product.brand}</span>
-              <span className="inline-flex items-center gap-1 text-amber-500">
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                {product.rating_avg.toFixed(1)} ({product.reviews_count} {t("card.reviews")})
+              <span className="inline-flex items-center gap-1 text-ink">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                {product.rating_avg.toFixed(1)} ({reviewsQ.data?.length ?? 0} {t("card.reviews")})
               </span>
               {disc > 0 && (
                 <span className="px-2 py-0.5 rounded bg-crimson text-white">−{disc}%</span>
