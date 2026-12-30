@@ -13,6 +13,10 @@ export function Footer() {
           <p className="text-sm text-ink-secondary leading-relaxed">
             {t("brand_tagline")}. {t("footer.desc")}
           </p>
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 text-primary px-3 py-1 text-[11px] font-bold">
+            <i className="fa-solid fa-graduation-cap" aria-hidden="true" />
+            <span>{t("common.edu_project")}</span>
+          </div>
         </div>
 
         <div>

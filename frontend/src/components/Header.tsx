@@ -195,43 +195,41 @@ export function Header({ categories, publicSettings }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-surface/92 backdrop-blur-xl border-b border-line">
-        {/* Clean thin top utility bar */}
-        <div className="hidden md:block border-b border-line/70 bg-canvas/70">
-          <div className="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between gap-4 text-[11px]">
-            <div className="flex items-center gap-4 text-ink-secondary font-medium">
-              <span className="inline-flex items-center gap-1.5 text-ink font-semibold">
-                <i className="fa-solid fa-location-dot text-ink-secondary text-[10px]" aria-hidden="true" />
+      <header className="sticky top-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-line shadow-[0_1px_16px_rgba(15,23,42,0.04)]">
+        {/* Sleek thin top utility bar */}
+        <div className="hidden md:block border-b border-line/60 bg-canvas/60">
+          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4 text-[11.5px]">
+            <div className="flex items-center gap-4 text-ink-secondary font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-ink">
+                <i className="fa-solid fa-location-dot text-primary text-[10px]" aria-hidden="true" />
                 <span>{t(`cities.${user?.city || "Ташкент"}`, user?.city || "Ташкент")}</span>
               </span>
-              <span className="text-line">·</span>
-              <Link to="/catalog?sort_by=popular" className="text-ink font-semibold hover:text-primary transition-colors">
+              <span className="text-line">|</span>
+              <Link to="/catalog?sort_by=popular" className="text-crimson font-bold hover:opacity-80 transition-opacity">
                 {t("nav_deals")}
               </Link>
-              <Link to="/catalog?product_type=tech" className="hover:text-ink transition-colors">
+              <Link to="/catalog?product_type=tech" className="hover:text-primary transition-colors">
                 {t("nav_tech")}
               </Link>
-              <Link to="/catalog?product_type=manga" className="hover:text-ink transition-colors">
+              <Link to="/catalog?product_type=manga" className="hover:text-primary transition-colors">
                 {t("nav_manga")}
               </Link>
-              <Link to="/catalog?category_slug=jjk-boxsets" className="hover:text-ink transition-colors">
+              <Link to="/catalog?category_slug=jjk-boxsets" className="hover:text-primary transition-colors">
                 {t("nav_boxsets")}
               </Link>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {seasonalOn && <NewYearCountdown targetIso={publicSettings?.target_new_year} />}
 
-              <div className="inline-flex items-center rounded-lg border border-line bg-surface p-0.5 font-semibold">
+              <div className="inline-flex items-center rounded-lg border border-line bg-surface p-0.5 font-bold">
                 {(["ru", "uz", "en"] as Lang[]).map((l) => (
                   <button
                     key={l}
                     type="button"
                     onClick={() => switchLang(l)}
-                    className={`px-2 py-0.5 rounded-md uppercase text-[10.5px] transition-all ${
-                      lang === l
-                        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950"
-                        : "text-ink-secondary hover:text-ink"
+                    className={`px-2 py-0.5 rounded-md uppercase transition-all ${
+                      lang === l ? "bg-primary text-white shadow-sm" : "text-ink-secondary hover:text-ink"
                     }`}
                   >
                     {l}
@@ -244,11 +242,10 @@ export function Header({ categories, publicSettings }: HeaderProps) {
                   type="button"
                   onClick={toggleSnow}
                   title={t("snow")}
-                  aria-label={t("snow")}
-                  className={`p-1.5 rounded-lg border transition-colors ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border font-bold transition-colors ${
                     snowEnabled
-                      ? "border-primary/40 bg-primary/10 text-primary"
-                      : "border-line bg-surface text-ink-secondary hover:text-ink"
+                      ? "border-primary/35 bg-primary/10 text-primary"
+                      : "border-line text-ink-secondary hover:text-ink"
                   }`}
                 >
                   <Snowflake className="w-3.5 h-3.5" />
@@ -259,16 +256,16 @@ export function Header({ categories, publicSettings }: HeaderProps) {
                 type="button"
                 onClick={toggleDarkMode}
                 aria-label={t("theme")}
-                className="p-1.5 rounded-lg border border-line bg-surface text-ink-secondary hover:text-ink transition-colors"
+                className="p-1.5 rounded-lg border border-line bg-surface text-ink-secondary hover:text-primary transition-colors"
               >
-                {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
+                {darkMode ? <Sun className="w-3.5 h-3.5 text-gold" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>
         </div>
 
         {/* Main navigation bar */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-[62px] flex items-center gap-2.5 sm:gap-3.5">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-[68px] flex items-center gap-2.5 sm:gap-3.5">
           <Link to="/" onClick={() => setCatalogOpen(false)} className="shrink-0">
             <Logo />
           </Link>
@@ -276,23 +273,23 @@ export function Header({ categories, publicSettings }: HeaderProps) {
           <button
             type="button"
             onClick={() => setCatalogOpen((v) => !v)}
-            className={`hidden md:inline-flex items-center gap-2 rounded-xl font-semibold text-sm px-4 py-2 transition-all shrink-0 ${
+            className={`hidden md:inline-flex items-center gap-2 rounded-xl font-bold text-sm px-4 py-2.5 transition-all shrink-0 ${
               catalogOpen
-                ? "bg-primary text-white"
-                : "bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950"
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950"
+                : "bg-gradient-to-r from-[#0062FF] to-[#004FD6] hover:from-[#0058E6] hover:to-[#0043B8] text-white shadow-sm shadow-blue-600/20"
             }`}
           >
             {catalogOpen ? <X className="w-4 h-4" /> : <LayoutGrid className="w-4 h-4" />}
             <span>{t("catalog")}</span>
+            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${catalogOpen ? "rotate-180" : ""}`} />
           </button>
 
-          {/* Clean commercial search bar */}
+          {/* Elevated smart search */}
           <div ref={searchRef} className="relative flex-1 min-w-0">
-            <div className="flex items-center rounded-xl border border-line bg-canvas hover:border-ink-secondary/40 focus-within:border-primary focus-within:bg-surface focus-within:ring-2 focus-within:ring-primary/15 overflow-hidden transition-all">
+            <div className="flex items-center rounded-xl border border-line bg-canvas/90 hover:border-primary/40 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 overflow-hidden transition-all">
               <Search className="w-4 h-4 text-ink-secondary ml-3.5 shrink-0 hidden sm:block" />
               <input
                 type="text"
-                name="site-search"
                 value={searchTerm}
                 onFocus={() => setSuggestOpen(true)}
                 onChange={(e) => {
@@ -302,22 +299,12 @@ export function Header({ categories, publicSettings }: HeaderProps) {
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={t("search_placeholder")}
-                className="w-full px-3 py-2 text-sm bg-transparent text-ink placeholder:text-ink-secondary focus:outline-none focus:shadow-none focus:ring-0 border-0"
+                className="w-full px-3 py-2.5 text-sm bg-transparent text-ink placeholder:text-ink-secondary focus:outline-none focus:shadow-none focus:ring-0 border-0"
               />
               {searchTerm && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setSearchTerm("");
-                    setSuggestOpen(false);
-                    setActiveIdx(-1);
-                    if (window.location.pathname === "/catalog" && window.location.search.includes("search=")) {
-                      const sp = new URLSearchParams(window.location.search);
-                      sp.delete("search");
-                      const qs = sp.toString();
-                      navigate(qs ? `/catalog?${qs}` : "/catalog");
-                    }
-                  }}
+                  onClick={() => setSearchTerm("")}
                   className="p-1.5 text-ink-secondary hover:text-ink"
                   aria-label="Clear search"
                 >
@@ -328,9 +315,9 @@ export function Header({ categories, publicSettings }: HeaderProps) {
                 type="button"
                 onClick={() => submitSearch(searchTerm)}
                 aria-label="Search"
-                className="px-3.5 py-2 border-l border-line/70 hover:bg-muted text-ink font-semibold text-xs transition-colors self-stretch flex items-center gap-1.5"
+                className="px-4 py-2.5 bg-primary/10 hover:bg-primary text-primary hover:text-white font-bold text-xs transition-colors self-stretch flex items-center gap-1.5"
               >
-                <Search className="w-4 h-4 sm:hidden text-ink-secondary" />
+                <Search className="w-4 h-4 sm:hidden" />
                 <span className="hidden sm:inline">{t("header.search_btn")}</span>
               </button>
             </div>
@@ -517,14 +504,14 @@ export function Header({ categories, publicSettings }: HeaderProps) {
               <div className="flex items-center gap-1.5 pl-2 ml-1 border-l border-line">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1.5 rounded-xl hover:bg-muted text-ink font-semibold text-xs px-3 py-2 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface hover:border-primary/50 hover:text-primary text-ink font-bold text-xs px-3.5 py-2.5 transition-colors"
                 >
-                  <UserIcon className="w-4 h-4 text-ink-secondary" />
+                  <UserIcon className="w-4 h-4" />
                   <span>{t("login")}</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="hidden xl:inline-flex items-center rounded-xl border border-line bg-surface hover:border-slate-400 dark:hover:border-slate-500 text-ink font-semibold text-xs px-3.5 py-2 transition-colors"
+                  className="hidden xl:inline-flex items-center rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold text-xs px-3.5 py-2.5 hover:opacity-90 transition-opacity"
                 >
                   {t("register")}
                 </Link>

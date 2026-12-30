@@ -232,24 +232,24 @@ export function SnowCanvas({ active }: SnowCanvasProps) {
 
     const isMobile = width < 768;
     const lowEnd = (navigator.hardwareConcurrency || 4) <= 4;
-    const count = isMobile ? 16 : lowEnd ? 22 : 30;
+    const count = isMobile ? 28 : lowEnd ? 38 : 54;
 
     const flakes: Flake[] = Array.from({ length: count }, (_, idx) => {
       const spriteIdx = idx % 10 < 3 ? 0 : idx % 10 < 6 ? 1 : idx % 10 < 8 ? 2 : 3;
-      const depth = 0.35 + Math.random() * 0.55;
-      const baseSize = spriteIdx === 3 ? 10 : spriteIdx === 2 ? 12 : 16;
+      const depth = 0.4 + Math.random() * 0.6;
+      const baseSize = spriteIdx === 3 ? 12 : spriteIdx === 2 ? 15 : 22;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        size: baseSize * depth + Math.random() * 5,
-        speedY: (0.35 + Math.random() * 0.5) * depth,
-        driftX: (Math.random() - 0.5) * 0.2,
-        swayAmp: (0.3 + Math.random() * 0.45) * depth,
-        swaySpeed: 0.005 + Math.random() * 0.009,
+        size: baseSize * depth + Math.random() * 8,
+        speedY: (0.42 + Math.random() * 0.65) * depth,
+        driftX: (Math.random() - 0.5) * 0.25,
+        swayAmp: (0.35 + Math.random() * 0.6) * depth,
+        swaySpeed: 0.006 + Math.random() * 0.011,
         phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.008,
-        alpha: lastDark ? 0.28 + depth * 0.38 : 0.16 + depth * 0.2,
+        spin: (Math.random() - 0.5) * 0.011,
+        alpha: 0.42 + depth * 0.48,
         spriteIdx,
         depth,
       };

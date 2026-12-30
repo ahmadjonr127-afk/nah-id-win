@@ -85,16 +85,16 @@ export function CatalogPage({ categories }: { categories: Category[] }) {
           {[
             { v: "", l: t("filters.all") },
             { v: "tech", l: t("nav_tech") },
-            { v: "manga", l: t("filters.type_manga", "Манга") },
+            { v: "manga", l: "Manga" },
           ].map((opt) => (
             <button
               key={opt.v}
               type="button"
               onClick={() => updateParam({ product_type: opt.v || null, category_slug: null })}
-              className={`py-1.5 px-2 rounded-lg text-xs font-semibold border transition-colors ${
+              className={`py-1.5 px-2 rounded-md text-xs font-bold border transition-colors ${
                 productType === opt.v
-                  ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white"
-                  : "bg-surface border-line text-ink hover:border-slate-400 dark:hover:border-slate-500"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-surface border-line text-ink hover:border-primary/40"
               }`}
             >
               {opt.l}
@@ -108,7 +108,7 @@ export function CatalogPage({ categories }: { categories: Category[] }) {
         <label className="text-xs font-bold text-ink-secondary uppercase tracking-wider block mb-2">
           {t("filters.category")}
         </label>
-        <div className="space-y-1">
+        <div className="space-y-1 max-h-64 overflow-y-auto pr-1">
           <button
             type="button"
             onClick={() => updateParam({ category_slug: null })}
